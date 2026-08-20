@@ -1,0 +1,1437 @@
+/* =====================================================
+   มหัศจรรย์พยัญชนะหรรษา
+   STYLE.CSS
+===================================================== */
+
+
+/* =====================================================
+   1. RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+/* =====================================================
+   2. BODY / พื้นหลัง
+===================================================== */
+
+body {
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        "Arial",
+        sans-serif;
+
+    background-image:
+        url("background.jpg");
+
+    background-size:
+        cover;
+
+    background-position:
+        center center;
+
+    background-repeat:
+        no-repeat;
+
+    background-attachment:
+        fixed;
+
+    min-height:
+        100vh;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    padding:
+        30px 20px 50px;
+
+    overflow-x:
+        hidden;
+}
+
+
+/* =====================================================
+   3. หัวข้อเกม
+===================================================== */
+
+.game-title {
+
+    color:
+        #ffffff;
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        clamp(30px, 5vw, 55px);
+
+    font-weight:
+        800;
+
+    text-align:
+        center;
+
+    margin-bottom:
+        30px;
+
+    padding:
+        15px 35px;
+
+    border-radius:
+        30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 126, 190, 0.95),
+            rgba(174, 123, 255, 0.95)
+        );
+
+    border:
+        5px solid #ffffff;
+
+    box-shadow:
+        0 8px 0 rgba(170, 91, 150, 0.3),
+        0 12px 25px rgba(0, 0, 0, 0.2);
+
+    text-shadow:
+        2px 3px 0 #d15b9c,
+        0 4px 8px rgba(0, 0, 0, 0.25);
+
+    position:
+        relative;
+
+    z-index:
+        10;
+}
+
+
+/* =====================================================
+   4. เครื่องกาชาปอง
+===================================================== */
+
+.gacha-machine {
+
+    width:
+        min(90vw, 600px);
+
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    border:
+        8px solid #ffffff;
+
+    border-radius:
+        45px;
+
+    padding:
+        30px;
+
+    box-shadow:
+        0 15px 40px rgba(80, 80, 120, 0.3),
+        0 0 0 6px rgba(210, 190, 255, 0.5);
+
+    text-align:
+        center;
+
+    position:
+        relative;
+
+    z-index:
+        5;
+
+    backdrop-filter:
+        blur(5px);
+
+    /*
+       สำคัญ
+       ทำให้เครื่องสามารถสั่นได้โดยไม่กระทบ layout
+    */
+
+    transform:
+        translateX(0);
+
+    will-change:
+        transform;
+}
+
+
+/* =====================================================
+   5. เอฟเฟกต์เครื่องกาชาปองสั่น
+===================================================== */
+
+.gacha-machine.shaking {
+
+    animation:
+        machineShake
+        0.65s
+        ease-in-out;
+}
+
+
+/*
+   การสั่นแบบกาชาปอง
+   สั่นซ้าย → ขวา → ซ้าย → ขวา
+   แล้วกลับมาตรงกลาง
+*/
+
+@keyframes machineShake {
+
+    0% {
+
+        transform:
+            translateX(0)
+            rotate(0deg);
+    }
+
+    10% {
+
+        transform:
+            translateX(-7px)
+            rotate(-1deg);
+    }
+
+    20% {
+
+        transform:
+            translateX(7px)
+            rotate(1deg);
+    }
+
+    30% {
+
+        transform:
+            translateX(-9px)
+            rotate(-1.2deg);
+    }
+
+    40% {
+
+        transform:
+            translateX(9px)
+            rotate(1.2deg);
+    }
+
+    50% {
+
+        transform:
+            translateX(-7px)
+            rotate(-1deg);
+    }
+
+    60% {
+
+        transform:
+            translateX(7px)
+            rotate(1deg);
+    }
+
+    70% {
+
+        transform:
+            translateX(-5px)
+            rotate(-0.6deg);
+    }
+
+    80% {
+
+        transform:
+            translateX(5px)
+            rotate(0.6deg);
+    }
+
+    90% {
+
+        transform:
+            translateX(-2px)
+            rotate(0deg);
+    }
+
+    100% {
+
+        transform:
+            translateX(0)
+            rotate(0deg);
+    }
+}
+
+
+/* =====================================================
+   6. ป้ายด้านบน
+===================================================== */
+
+.machine-sign {
+
+    display:
+        inline-block;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff80bd,
+            #ffb6d9
+        );
+
+    color:
+        #ffffff;
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        24px;
+
+    font-weight:
+        700;
+
+    padding:
+        12px 28px;
+
+    border-radius:
+        25px;
+
+    border:
+        4px solid #ffffff;
+
+    box-shadow:
+        0 5px 0 #d85c99,
+        0 8px 15px rgba(0, 0, 0, 0.15);
+
+    margin-bottom:
+        25px;
+
+    position:
+        relative;
+
+    z-index:
+        20;
+}
+
+
+/* =====================================================
+   7. ห้องลูกบอล
+===================================================== */
+
+.ball-window {
+
+    width:
+        100%;
+
+    min-height:
+        190px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f0e9ff,
+            #ddd0ff
+        );
+
+    border-radius:
+        35px;
+
+    border:
+        7px solid #ffffff;
+
+    box-shadow:
+        inset 0 0 20px rgba(150, 120, 220, 0.25),
+        0 5px 15px rgba(0, 0, 0, 0.15);
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        80px;
+
+    margin-bottom:
+        20px;
+
+    position:
+        relative;
+
+    overflow:
+        visible;
+}
+
+
+/* =====================================================
+   8. รูปล่อยลูกบอล
+===================================================== */
+
+.hole {
+
+    width:
+        85px;
+
+    height:
+        85px;
+
+    border-radius:
+        50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #263c43 0%,
+            #263c43 45%,
+            #18292e 70%,
+            #101c20 100%
+        );
+
+    border:
+        12px solid #9b8acb;
+
+    box-shadow:
+        inset 0 8px 12px rgba(0, 0, 0, 0.5),
+        0 4px 5px rgba(0, 0, 0, 0.2);
+
+    position:
+        relative;
+
+    z-index:
+        5;
+}
+
+
+/* =====================================================
+   9. ลูกบอลกาชาปอง
+===================================================== */
+
+.gacha-ball {
+
+    position:
+        absolute;
+
+    width:
+        55px;
+
+    height:
+        55px;
+
+    border-radius:
+        50%;
+
+    border:
+        4px solid rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+
+        inset -7px -8px 12px
+        rgba(0, 0, 0, 0.18),
+
+        inset 6px 6px 12px
+        rgba(255, 255, 255, 0.55),
+
+        0 7px 14px
+        rgba(0, 0, 0, 0.3);
+
+    z-index:
+        100;
+
+    pointer-events:
+        none;
+
+    opacity:
+        0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.5);
+
+    transition:
+
+        left
+        1.35s
+        cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        ),
+
+        top
+        1.35s
+        cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        ),
+
+        transform
+        0.35s
+        ease,
+
+        opacity
+        0.2s
+        ease;
+
+    will-change:
+        left,
+        top,
+        transform,
+        opacity;
+}
+
+
+/* =====================================================
+   10. สีลูกบอล
+===================================================== */
+
+.ball-pink {
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffb6d9,
+            #ff4f9a
+        );
+}
+
+
+.ball-blue {
+
+    background:
+        linear-gradient(
+            145deg,
+            #a4ecff,
+            #36bde8
+        );
+}
+
+
+.ball-yellow {
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff2a0,
+            #ffc52e
+        );
+}
+
+
+.ball-purple {
+
+    background:
+        linear-gradient(
+            145deg,
+            #e5d8ff,
+            #a987e8
+        );
+}
+
+
+/* =====================================================
+   11. ลูกบอลอยู่ตรงรู
+===================================================== */
+
+.gacha-ball.ball-ready {
+
+    opacity:
+        1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+
+/* =====================================================
+   12. ลูกบอลกำลังออกจากรู
+===================================================== */
+
+.gacha-ball.ball-drop {
+
+    opacity:
+        1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.95)
+        rotate(360deg);
+}
+
+
+/* =====================================================
+   13. ลูกบอลถึงกล่อง
+===================================================== */
+
+.gacha-ball.ball-finish {
+
+    opacity:
+        0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.55)
+        rotate(540deg);
+
+    transition:
+
+        opacity
+        0.25s
+        ease,
+
+        transform
+        0.25s
+        ease;
+}
+
+
+/* =====================================================
+   14. ป้าย "พยัญชนะ"
+===================================================== */
+
+.machine-title {
+
+    display:
+        inline-block;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b99bea,
+            #d8c5ff
+        );
+
+    color:
+        #ffffff;
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        30px;
+
+    font-weight:
+        800;
+
+    padding:
+        10px 45px;
+
+    border-radius:
+        20px;
+
+    border:
+        5px solid #ffffff;
+
+    box-shadow:
+        0 5px 0 #8b6fc4,
+        0 8px 15px rgba(95, 70, 150, 0.2);
+
+    margin-bottom:
+        20px;
+
+    position:
+        relative;
+
+    z-index:
+        10;
+
+    text-shadow:
+        0 2px 3px rgba(85, 60, 130, 0.25);
+}
+
+
+/* =====================================================
+   15. กล่องแสดงผล
+===================================================== */
+
+.result-box {
+
+    width:
+        190px;
+
+    height:
+        190px;
+
+    margin:
+        0 auto 20px;
+
+    border-radius:
+        35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff7d6,
+            #fff0a6
+        );
+
+    border:
+        8px solid #ffffff;
+
+    box-shadow:
+        0 8px 0 #e2c95d,
+        0 12px 25px rgba(0, 0, 0, 0.18);
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    position:
+        relative;
+
+    z-index:
+        1;
+
+    transition:
+        transform 0.3s ease;
+
+    overflow:
+        visible;
+}
+
+
+/* =====================================================
+   16. ตัวอักษรพยัญชนะ
+===================================================== */
+
+.result-letter {
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        110px;
+
+    font-weight:
+        700;
+
+    line-height:
+        1;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        #8b6fe8;
+
+    -webkit-text-stroke:
+        0;
+
+    text-shadow:
+        4px 5px 0 #c7b9f3,
+        0 7px 10px rgba(85, 70, 150, 0.20);
+
+    opacity:
+        1;
+
+    transform:
+        scale(1);
+
+    user-select:
+        none;
+
+    position:
+        relative;
+
+    z-index:
+        5;
+}
+
+
+/* =====================================================
+   17. Animation ตัวอักษร
+===================================================== */
+
+.result-letter.show {
+
+    animation:
+        letterAppear
+        0.6s
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        forwards;
+}
+
+
+@keyframes letterAppear {
+
+    0% {
+
+        opacity:
+            0;
+
+        transform:
+            scale(0.65);
+    }
+
+    55% {
+
+        opacity:
+            1;
+
+        transform:
+            scale(1.04);
+    }
+
+    100% {
+
+        opacity:
+            1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   18. ส่วนคำตอบ
+===================================================== */
+
+#answer {
+
+    margin:
+        15px 0 20px;
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+}
+
+
+/* =====================================================
+   19. ชื่อพยัญชนะ
+===================================================== */
+
+#letterName {
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        28px;
+
+    font-weight:
+        700;
+
+    color:
+        #555;
+
+    margin-bottom:
+        8px;
+}
+
+
+/* =====================================================
+   20. ข้อความ
+===================================================== */
+
+#message {
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        22px;
+
+    font-weight:
+        700;
+
+    color:
+        #a16ee8;
+}
+
+
+/* =====================================================
+   21. ปุ่มสุ่ม
+===================================================== */
+
+#randomButton {
+
+    width:
+        100%;
+
+    max-width:
+        400px;
+
+    border:
+        none;
+
+    border-radius:
+        30px;
+
+    padding:
+        18px 25px;
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        25px;
+
+    font-weight:
+        700;
+
+    color:
+        #ffffff;
+
+    cursor:
+        pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b889ed,
+            #d3b5ff
+        );
+
+    box-shadow:
+        0 7px 0 #8d62c7,
+        0 12px 20px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+
+    position:
+        relative;
+
+    z-index:
+        30;
+}
+
+
+/* =====================================================
+   22. Hover
+===================================================== */
+
+#randomButton:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 0 #8d62c7,
+        0 15px 25px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =====================================================
+   23. กดปุ่ม
+===================================================== */
+
+#randomButton:active {
+
+    transform:
+        translateY(5px);
+
+    box-shadow:
+        0 2px 0 #8d62c7,
+        0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =====================================================
+   24. ปุ่มขณะกำลังสุ่ม
+===================================================== */
+
+#randomButton:disabled {
+
+    cursor:
+        not-allowed;
+
+    opacity:
+        0.75;
+
+    transform:
+        none;
+}
+
+
+/* =====================================================
+   25. คำแนะนำ
+===================================================== */
+
+.instruction {
+
+    margin-top:
+        20px;
+
+    font-family:
+        "Noto Sans Thai",
+        "Leelawadee UI",
+        "Tahoma",
+        sans-serif;
+
+    font-size:
+        18px;
+
+    font-weight:
+        700;
+
+    color:
+        #666;
+
+    background:
+        rgba(255, 255, 255, 0.75);
+
+    padding:
+        10px 20px;
+
+    border-radius:
+        20px;
+}
+
+
+/* =====================================================
+   26. เอฟเฟกต์ตอนแสดงผลสำเร็จ
+===================================================== */
+
+.result-box.success {
+
+    animation:
+        resultSuccess
+        0.7s
+        ease;
+}
+
+
+@keyframes resultSuccess {
+
+    0% {
+
+        transform:
+            scale(1);
+    }
+
+    40% {
+
+        transform:
+            scale(1.08);
+    }
+
+    70% {
+
+        transform:
+            scale(0.97);
+    }
+
+    100% {
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   27. ดาวตกแต่ง
+===================================================== */
+
+.gacha-machine::before {
+
+    content:
+        "⭐";
+
+    position:
+        absolute;
+
+    top:
+        30px;
+
+    left:
+        -35px;
+
+    font-size:
+        35px;
+
+    animation:
+        starFloat
+        2s
+        ease-in-out
+        infinite;
+
+    z-index:
+        2;
+}
+
+
+.gacha-machine::after {
+
+    content:
+        "✨";
+
+    position:
+        absolute;
+
+    top:
+        80px;
+
+    right:
+        -35px;
+
+    font-size:
+        32px;
+
+    animation:
+        starFloat
+        2.5s
+        ease-in-out
+        infinite;
+
+    z-index:
+        2;
+}
+
+
+@keyframes starFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            rotate(10deg);
+    }
+}
+
+
+/* =====================================================
+   28. Responsive มือถือ
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding:
+            15px
+            10px
+            30px;
+
+        background-position:
+            center center;
+    }
+
+
+    .game-title {
+
+        font-size:
+            28px;
+
+        padding:
+            12px 18px;
+
+        margin-bottom:
+            20px;
+    }
+
+
+    .gacha-machine {
+
+        width:
+            95vw;
+
+        padding:
+            20px;
+
+        border-radius:
+            30px;
+    }
+
+
+    .machine-sign {
+
+        font-size:
+            18px;
+
+        padding:
+            10px 18px;
+    }
+
+
+    .ball-window {
+
+        min-height:
+            130px;
+
+        gap:
+            35px;
+    }
+
+
+    .hole {
+
+        width:
+            60px;
+
+        height:
+            60px;
+
+        border-width:
+            8px;
+    }
+
+
+    .gacha-ball {
+
+        width:
+            45px;
+
+        height:
+            45px;
+    }
+
+
+    .machine-title {
+
+        font-size:
+            24px;
+
+        padding:
+            8px 30px;
+    }
+
+
+    .result-box {
+
+        width:
+            150px;
+
+        height:
+            150px;
+    }
+
+
+    /* =================================================
+       ตัวอักษรบนมือถือ
+    ================================================= */
+
+    .result-letter {
+
+        font-family:
+            "Noto Sans Thai",
+            "Leelawadee UI",
+            "Tahoma",
+            sans-serif;
+
+        font-size:
+            85px;
+
+        font-weight:
+            700;
+
+        -webkit-text-stroke:
+            0;
+
+        text-shadow:
+            3px 4px 0 #c7b9f3,
+            0 6px 9px rgba(85, 70, 150, 0.20);
+
+        line-height:
+            1;
+    }
+
+
+    #letterName {
+
+        font-size:
+            23px;
+
+        font-weight:
+            700;
+    }
+
+
+    #message {
+
+        font-size:
+            18px;
+
+        font-weight:
+            700;
+    }
+
+
+    #randomButton {
+
+        font-size:
+            20px;
+
+        padding:
+            15px;
+
+        font-weight:
+            700;
+    }
+
+
+    .instruction {
+
+        font-size:
+            15px;
+    }
+
+
+    .gacha-machine::before {
+
+        left:
+            -10px;
+
+        font-size:
+            25px;
+    }
+
+
+    .gacha-machine::after {
+
+        right:
+            -10px;
+
+        font-size:
+            25px;
+    }
+
+
+    /*
+       มือถือสั่นแรงขึ้นเล็กน้อย
+       เพราะจอเล็กจะเห็นเอฟเฟกต์ชัดกว่า
+    */
+
+    @keyframes machineShake {
+
+        0% {
+
+            transform:
+                translateX(0)
+                rotate(0deg);
+        }
+
+        15% {
+
+            transform:
+                translateX(-5px)
+                rotate(-1deg);
+        }
+
+        30% {
+
+            transform:
+                translateX(6px)
+                rotate(1deg);
+        }
+
+        45% {
+
+            transform:
+                translateX(-7px)
+                rotate(-1deg);
+        }
+
+        60% {
+
+            transform:
+                translateX(7px)
+                rotate(1deg);
+        }
+
+        75% {
+
+            transform:
+                translateX(-4px)
+                rotate(-0.5deg);
+        }
+
+        90% {
+
+            transform:
+                translateX(3px)
+                rotate(0deg);
+        }
+
+        100% {
+
+            transform:
+                translateX(0)
+                rotate(0deg);
+        }
+    }
+}
+
+
+/* =====================================================
+   29. Desktop
+===================================================== */
+
+@media (min-width: 1000px) {
+
+    .gacha-machine {
+
+        width:
+            620px;
+    }
+}
